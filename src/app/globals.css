@@ -128,3 +128,17 @@
     @apply font-sans;
   }
 }
+
+:root {
+  --brand: #a3cb6e;
+  --anthracite: #3c3c3b;
+  --fond: #f4f9ec;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-anthracite: var(--anthracite);
+  --color-fond: var(--fond);
+  --font-titre: var(--police-titre), sans-serif;
+  --font-texte: var(--police-texte), sans-serif;
+}
