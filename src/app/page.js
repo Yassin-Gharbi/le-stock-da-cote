@@ -22,14 +22,18 @@ const points = [
   "Spécialisé dans le bois et les métaux bruts",
   "Réservé aux professionnels de l’Essonne et du sud de la Seine-et-Marne",
   "Livraison directe du vendeur vers l’acheteur",
-  "Paiement sécurisé (simulé dans ce prototype)",
+  "Paiement sécurisé",
 ];
 
 export default function Home() {
   return (
     <>
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+      <section className="bg-white" style={{
+        backgroundImage: "url('/bois.jpeg')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}>
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24 text-white">
           <p className="text-sm font-semibold uppercase tracking-wide">
             Économie circulaire locale pour les professionnels
           </p>
@@ -50,7 +54,7 @@ export default function Home() {
             </Link>
             <Link
               href="/annonces/nouvelle"
-              className="rounded-md border-2 border-anthracite px-6 py-3 font-semibold hover:bg-anthracite hover:text-white"
+               className="rounded-md bg-anthracite px-6 py-3 font-semibold text-fond hover:brightness-95"
             >
               Vendre mes chutes
             </Link>
