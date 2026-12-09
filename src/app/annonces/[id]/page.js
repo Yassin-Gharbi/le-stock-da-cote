@@ -54,24 +54,6 @@ export default async function FicheAnnonce({ params }) {
             ))}
           </dl>
         </div>
-
-        <aside className="h-fit rounded-lg bg-white p-6 shadow-sm">
-          <p className="text-sm">Prix demandé par le vendeur</p>
-          <p className="font-titre text-3xl font-extrabold">{formatPrix(a.prix_eur)}</p>
-          <p className="mt-4 text-sm">
-            Vendeur : <span className="font-medium">{a.vendeur_nom}</span>
-          </p>
-          <Link
-            href={`/commande/${a.id}`}
-            className="mt-6 block rounded-md bg-brand px-4 py-3 text-center font-semibold text-anthracite hover:brightness-95"
-          >
-            Commander (simulation)
-          </Link>
-          <p className="mt-3 text-xs">
-            Les frais de livraison et la commission seront détaillés à l’étape
-            suivante. Annonce fictive de démonstration.
-          </p>
-        </aside>
       </div>
     </div>
   );
