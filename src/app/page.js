@@ -1,5 +1,5 @@
 import Link from "next/link";
-
+import SectionFonctionnement from "@/components/SectionFonctionnement";
 
 const etapes = [
   {
@@ -29,6 +29,7 @@ const points = [
 export default function Home() {
   return (
     <>
+    
       <section className="bg-white" style={{
         backgroundImage: "url('/bois.jpeg')",
         backgroundSize: "cover",
@@ -62,6 +63,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <SectionFonctionnement />
 
       <section className="mx-auto max-w-6xl px-4 py-14">
         <h2 className="font-titre text-2xl font-bold sm:text-3xl">
