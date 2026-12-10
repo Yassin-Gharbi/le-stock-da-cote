@@ -27,47 +27,49 @@ export default async function FicheAnnonce({ params }) {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <Link href="/annonces" className="text-sm underline">
-        ← Retour aux annonces
-      </Link>
+    <>
+      <div className="mx-auto max-w-6xl px-4 py-10">
+        <Link href="/annonces" className="text-sm underline">
+          ← Retour aux annonces
+        </Link>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <div className="flex h-64 items-center justify-center rounded-lg bg-anthracite/5 text-anthracite/60">
-            {a.photo_url ? (
-              <img src={a.photo_url} alt={a.type_matiere} className="h-full w-full rounded-lg object-cover" />
+        <div className="mt-6 grid gap-8 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <div className="flex h-64 items-center justify-center rounded-lg bg-anthracite/5 text-anthracite/60">
+              {a.photo_url ? (
+                <img src={a.photo_url} alt={a.type_matiere} className="h-full w-full rounded-lg object-cover" />
+              ) : (
+                "Photo à venir (démo)"
+              )}
+            </div>
+
+            <h1 className="mt-6 font-titre text-3xl font-extrabold">{a.type_matiere}</h1>
+            {a.description && <p className="mt-3">{a.description}</p>}
+
+            <dl className="mt-6 divide-y divide-anthracite/10 rounded-lg bg-white shadow-sm">
+              {lignes.map(([label, valeur]) => (
+                <div key={label} className="grid grid-cols-3 gap-4 px-4 py-3 text-sm">
+                  <dt className="font-medium">{label}</dt>
+                  <dd className="col-span-2">{valeur}</dd>
+                </div>
+              ))}
+            </dl>
+
+            {a.statut === "disponible" ? (
+              <Link
+                href={`/commande/${a.id}`}
+                className="mt-6 block rounded-md bg-brand px-4 py-3 text-center font-semibold text-anthracite hover:brightness-95"
+              >
+                Commander
+              </Link>
             ) : (
-              "Photo à venir (démo)"
+              <p className="mt-6 rounded-md bg-anthracite/10 px-4 py-3 text-center font-semibold">
+                Annonce réservée
+              </p>
             )}
           </div>
-
-          <h1 className="mt-6 font-titre text-3xl font-extrabold">{a.type_matiere}</h1>
-          {a.description && <p className="mt-3">{a.description}</p>}
-
-          <dl className="mt-6 divide-y divide-anthracite/10 rounded-lg bg-white shadow-sm">
-            {lignes.map(([label, valeur]) => (
-              <div key={label} className="grid grid-cols-3 gap-4 px-4 py-3 text-sm">
-                <dt className="font-medium">{label}</dt>
-                <dd className="col-span-2">{valeur}</dd>
-              </div>
-            ))}
-          </dl>
-
-          {a.statut === "disponible" ? (
-            <Link
-              href={`/commande/${a.id}`}
-              className="mt-6 block rounded-md bg-brand px-4 py-3 text-center font-semibold text-anthracite hover:brightness-95"
-            >
-              Commander
-            </Link>
-          ) : (
-            <p className="mt-6 rounded-md bg-anthracite/10 px-4 py-3 text-center font-semibold">
-              Annonce réservée
-            </p>
-          )}
         </div>
       </div>
-    </div>
+    </>
   );
 }

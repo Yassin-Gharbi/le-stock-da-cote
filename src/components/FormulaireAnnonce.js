@@ -85,8 +85,8 @@ export default function FormulaireAnnonce() {
     if (!photo) {
       return setErreur("Une photo de la marchandise est obligatoire.");
     }
-    if (photo.size > 5 * 1024 * 1024) {
-      return setErreur("La photo ne doit pas dépasser 5 Mo.");
+    if (photo.size > 10 * 1024 * 1024) {
+      return setErreur("La photo ne doit pas dépasser 10 Mo.");
     }
     if (!brut) {
       return setErreur("Vous devez certifier que la matière est brute.");
@@ -276,7 +276,7 @@ export default function FormulaireAnnonce() {
 
       <div className={section}>
         <h2 className="font-titre text-lg font-bold">Photo</h2>
-        <Champ label="Photo de la marchandise" htmlFor="photo" aide="Obligatoire. Image de 5 Mo maximum.">
+        <Champ label="Photo de la marchandise" htmlFor="photo" aide="Obligatoire. Image de 10 Mo maximum.">
           <input id="photo" type="file" accept="image/*" onChange={(e) => setPhoto(e.target.files?.[0] || null)} className="text-sm" />
         </Champ>
         <label className="flex items-start gap-3 text-sm">

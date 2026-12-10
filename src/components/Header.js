@@ -9,7 +9,7 @@ export default function Header() {
           <img src="/logo.png" alt="Le Stock D’à Côté" className="h-30 w-auto" />
         </Link>
         <nav className="flex items-center gap-4 sm:gap-6 text-sm font-medium">
-          <Link href="/annonces" className="hover:underline">
+          <Link href="/annonces" className="rounded-md bg-anthracite px-4 py-2 font-semibold text-fond hover:brightness-95">
             Annonces
           </Link>
           <Link
