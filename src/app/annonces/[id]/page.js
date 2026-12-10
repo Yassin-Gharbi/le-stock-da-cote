@@ -53,6 +53,19 @@ export default async function FicheAnnonce({ params }) {
               </div>
             ))}
           </dl>
+
+          {a.statut === "disponible" ? (
+            <Link
+              href={`/commande/${a.id}`}
+              className="mt-6 block rounded-md bg-brand px-4 py-3 text-center font-semibold text-anthracite hover:brightness-95"
+            >
+              Commander
+            </Link>
+          ) : (
+            <p className="mt-6 rounded-md bg-anthracite/10 px-4 py-3 text-center font-semibold">
+              Annonce réservée
+            </p>
+          )}
         </div>
       </div>
     </div>

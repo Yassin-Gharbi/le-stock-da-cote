@@ -8,7 +8,7 @@ export default function Footer() {
           dans un rayon de 30 km autour de Melun.
         </p>
         <p>
-          Projet scolaire réalisé dans le cadre du Challenge Lean Startup de
+          Projet d'étude réalisé dans le cadre du Challenge Lean Startup de
           MyDigitalSchool.
         </p>
       </div>
