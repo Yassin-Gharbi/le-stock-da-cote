@@ -19,7 +19,6 @@ export default async function CommanderPage({ params }) {
 
   return (
     <>
-        <TraceurPage type="commande_ouverte" details={{ annonce_id: a.id }} />
         <div className="mx-auto max-w-3xl px-4 py-10">
         <Link href={`/annonces/${a.id}`} className="text-sm underline">
             ← Retour à l’annonce
